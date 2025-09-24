@@ -1,0 +1,79 @@
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Users,
+  Building2,
+  Calendar,
+  DollarSign,
+  Clock,
+  MapPin,
+  Settings,
+  LogOut
+} from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+
+const Sidebar = () => {
+  const { logout, user } = useAuth();
+
+  const adminNavItems = [
+    { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/employees', icon: Users, label: 'Employees' },
+    { path: '/departments', icon: Building2, label: 'Departments' },
+    { path: '/attendance', icon: Clock, label: 'Attendance' },
+    { path: '/location-attendance', icon: MapPin, label: 'Location Tracking' },
+    { path: '/leave', icon: Calendar, label: 'Leave' },
+    { path: '/salary', icon: DollarSign, label: 'Salary' },
+    { path: '/settings', icon: Settings, label: 'Settings' }
+  ];
+
+  const employeeNavItems = [
+    { path: '/employee-dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/leave', icon: Calendar, label: 'My Leave' },
+    { path: '/salary', icon: DollarSign, label: 'My Salary' },
+    { path: '/settings', icon: Settings, label: 'Settings' }
+  ];
+
+  const navItems = user?.role === 'admin' ? adminNavItems : employeeNavItems;
+  const sidebarWidth = user?.role === 'employee' ? 'w-56' : 'w-64';
+
+  return (
+    <div className={`fixed left-0 top-0 h-full ${sidebarWidth} bg-white border-r border-gray-200 shadow-lg`}>
+      <div className="flex items-center px-6 py-4 border-b border-gray-200">
+        <Building2 className="h-8 w-8 text-blue-600" />
+        <span className="ml-2 text-xl font-bold text-gray-900">HRFlow</span>
+      </div>
+      
+      <nav className="mt-6 px-3">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) =>
+              `flex items-center px-3 py-3 mb-1 text-sm font-medium rounded-lg transition-colors ${
+                isActive
+                  ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
+                  : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+              }`
+            }
+          >
+            <item.icon className="h-5 w-5 mr-3" />
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
+      
+      <div className="absolute bottom-6 left-3 right-3">
+        <button
+          onClick={logout}
+          className="flex items-center w-full px-3 py-3 text-sm font-medium text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+        >
+          <LogOut className="h-5 w-5 mr-3" />
+          Logout
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Sidebar;
