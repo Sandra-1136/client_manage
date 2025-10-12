@@ -1,6 +1,7 @@
 import React from 'react';
-import { Users, Building2, DollarSign, Calendar, Check, Clock, X } from 'lucide-react';
+import { Users, Building2, DollarSign, Calendar, Check, Clock, X, TrendingUp, Filter } from 'lucide-react';
 import { useEmployee } from '../contexts/EmployeeContext';
+import LeaveAnalytics from '../components/LeaveAnalytics';
 
 const Dashboard = () => {
   const { employees, departments, leaves } = useEmployee();
@@ -124,6 +125,21 @@ const Dashboard = () => {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Leave Analytics Section */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center">
+            <TrendingUp className="h-6 w-6 text-blue-600 mr-3" />
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">Leave Analytics</h2>
+              <p className="text-sm text-gray-600">Track individual employee leave patterns</p>
+            </div>
+          </div>
+          <Filter className="h-5 w-5 text-gray-400" />
+        </div>
+        <LeaveAnalytics />
       </div>
 
       {/* Department Overview */}
