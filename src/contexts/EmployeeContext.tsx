@@ -179,15 +179,13 @@ export const EmployeeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const updateLeaveStatus = async (id: string, status: 'approved' | 'rejected') => {
     try {
-      console.log('EmployeeContext: Updating leave status', { id, status });
       const updatedLeave = await apiService.updateLeaveStatus(id, status);
-      console.log('EmployeeContext: Leave updated successfully', updatedLeave);
       setLeaves(prev => prev.map(leave => 
         leave.id === id ? updatedLeave : leave
       ));
+      return updatedLeave;
     } catch (error) {
       console.error('Failed to update leave status:', error);
-      alert('Failed to update leave status: ' + (error instanceof Error ? error.message : 'Unknown error'));
       throw error;
     }
   };

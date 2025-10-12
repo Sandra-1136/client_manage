@@ -604,24 +604,22 @@ class ApiService {
 
   async updateLeaveStatus(id, status) {
     await this.delay();
-    console.log('Updating leave status:', { id, status });
     
     const leaves = JSON.parse(localStorage.getItem('mockLeaves') || '[]');
-    console.log('Current leaves:', leaves);
     
     const index = leaves.findIndex(l => l.id === id);
-    console.log('Found leave at index:', index);
     
     if (index === -1) {
-      console.error('Leave request not found with id:', id);
       throw new Error('Leave request not found');
     }
 
+    if (!['approved', 'rejected'].includes(status)) {
+      throw new Error('Invalid status');
+    }
+
     leaves[index].status = status;
-    console.log('Updated leave:', leaves[index]);
     
     localStorage.setItem('mockLeaves', JSON.stringify(leaves));
-    console.log('Leave status updated successfully');
     
     return leaves[index];
   }
