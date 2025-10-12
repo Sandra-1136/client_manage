@@ -71,7 +71,9 @@ const Leave = () => {
   };
 
   const handleStatusUpdate = (id: string, status: 'approved' | 'rejected') => {
-    updateLeaveStatus(id, status);
+    updateLeaveStatus(id, status).catch(error => {
+      console.error('Error updating leave status:', error);
+    });
   };
 
   const getStatusIcon = (status: string) => {

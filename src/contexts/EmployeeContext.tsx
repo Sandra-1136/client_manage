@@ -187,7 +187,7 @@ export const EmployeeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       ));
     } catch (error) {
       console.error('Failed to update leave status:', error);
-      alert('Failed to update leave status: ' + error.message);
+      alert('Failed to update leave status: ' + (error instanceof Error ? error.message : 'Unknown error'));
       throw error;
     }
   };
