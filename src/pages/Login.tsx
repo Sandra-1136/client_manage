@@ -31,11 +31,11 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-green-50 to-emerald-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
           <div className="flex justify-center">
-            <Building2 className="h-12 w-12 text-blue-600" />
+            <Building2 className="h-12 w-12 text-green-600" />
           </div>
           <h2 className="mt-6 text-3xl font-bold text-gray-900">HRFlow</h2>
           <p className="mt-2 text-sm text-gray-600">
@@ -63,7 +63,7 @@ const Login = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/70 backdrop-blur-sm"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/70 backdrop-blur-sm"
                 placeholder="admin@company.com"
               />
             </div>
@@ -81,7 +81,7 @@ const Login = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/70 backdrop-blur-sm"
+                  className="block w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/70 backdrop-blur-sm"
                   placeholder="admin123"
                 />
                 <button
@@ -102,7 +102,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
               >
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
@@ -110,19 +110,19 @@ const Login = () => {
           </form>
           
           <div className="mt-6 border-t border-gray-200/50 pt-6">
-            <div className="bg-blue-50/80 backdrop-blur-sm border border-blue-200/50 rounded-lg p-4">
-              <p className="text-sm text-blue-800 font-medium mb-2">Demo Credentials:</p>
-              <p className="text-sm text-blue-700 mb-1">
+            <div className="bg-green-50/80 backdrop-blur-sm border border-green-200/50 rounded-lg p-4">
+              <p className="text-sm text-green-800 font-medium mb-2">Demo Credentials:</p>
+              <p className="text-sm text-green-700 mb-1">
                 <strong>Admin:</strong>
               </p>
-              <p className="text-sm text-blue-700 mb-2">
+              <p className="text-sm text-green-700 mb-2">
                 Email: <code className="bg-white/80 px-2 py-1 rounded">admin@company.com</code>
                 Password: <code className="bg-white/80 px-2 py-1 rounded">admin123</code>
               </p>
-              <p className="text-sm text-blue-700 mb-1">
+              <p className="text-sm text-green-700 mb-1">
                 <strong>Employee:</strong>
               </p>
-              <p className="text-sm text-blue-700">
+              <p className="text-sm text-green-700">
                 Email: Any employee email (e.g., <code className="bg-white/80 px-2 py-1 rounded">john.smith@company.com</code>)
                 Password: <code className="bg-white/80 px-2 py-1 rounded">employee123</code>
               </p>

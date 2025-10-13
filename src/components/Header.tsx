@@ -18,13 +18,14 @@ const Header = () => {
             <input
               type="text"
               placeholder="Search..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/70 backdrop-blur-sm"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/70 backdrop-blur-sm"
             />
           </div>
         </div>
         
         <div className="flex items-center space-x-4">
           <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gradient-to-r hover:from-gray-100 hover:to-blue-50 rounded-lg transition-colors">
+          <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gradient-to-r hover:from-gray-100 hover:to-green-50 rounded-lg transition-colors">
             <Bell className="h-5 w-5" />
           </button>
           
@@ -33,14 +34,14 @@ const Header = () => {
               <img
                 src={currentEmployee.profilePicture}
                 alt={user?.name}
-                className="w-8 h-8 rounded-full object-cover ring-2 ring-blue-100"
+                className="w-8 h-8 rounded-full object-cover ring-2 ring-green-100"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling.style.display = 'flex';
                 }}
               />
             ) : null}
-            <div className={`w-8 h-8 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full flex items-center justify-center ring-2 ring-blue-100 ${currentEmployee?.profilePicture ? 'hidden' : ''}`}>
+            <div className={`w-8 h-8 bg-gradient-to-r from-green-600 to-emerald-600 rounded-full flex items-center justify-center ring-2 ring-green-100 ${currentEmployee?.profilePicture ? 'hidden' : ''}`}>
               <span className="text-white text-sm font-medium">
                 {user?.name.split(' ').map(n => n[0]).join('')}
               </span>
