@@ -33,6 +33,7 @@ const LocationAttendance = () => {
   const [isTracking, setIsTracking] = useState(false);
   const [currentLocation, setCurrentLocation] = useState<GeolocationPosition | null>(null);
   const [locationError, setLocationError] = useState<string>('');
+  const [isGettingLocation, setIsGettingLocation] = useState(false);
 
   // Office locations (configurable)
   const officeLocations: OfficeLocation[] = [
@@ -170,6 +171,29 @@ const LocationAttendance = () => {
     });
   };
 
+  // Get current location for form
+  const getCurrentLocationForForm = async () => {
+    try {
+      setIsGettingLocation(true);
+      setLocationError('');
+      
+      const position = await getCurrentLocation();
+      
+      setLocationFormData({
+        ...locationFormData,
+        latitude: position.coords.latitude.toString(),
+        longitude: position.coords.longitude.toString()
+      });
+      
+      alert(`✅ Location updated! Coordinates: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)}`);
+      
+    } catch (error) {
+      setLocationError(error instanceof Error ? error.message : 'Failed to get location');
+    } finally {
+      setIsGettingLocation(false);
+    }
+  };
+
   // Start location tracking
   const startLocationTracking = async () => {
     try {
@@ -292,6 +316,27 @@ const LocationAttendance = () => {
               <div className="flex items-center mb-2">
                 <MapPin className="h-5 w-5 text-blue-600 mr-2" />
                 <h3 className="font-medium text-gray-900">{office.name}</h3>
+              </div>
+              
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={getCurrentLocationForForm}
+                  disabled={isGettingLocation}
+                  className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                >
+                  {isGettingLocation ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                      Getting Location...
+                    </>
+                  ) : (
+                    <>
+                      <Navigation className="h-4 w-4 mr-2" />
+                      Use My Current Location
+                    </>
+                  )}
+                </button>
               </div>
               <p className="text-sm text-gray-600 mb-1">
                 Coordinates: {office.latitude.toFixed(4)}, {office.longitude.toFixed(4)}
