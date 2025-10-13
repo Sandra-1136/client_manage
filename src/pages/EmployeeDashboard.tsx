@@ -1,11 +1,15 @@
 import React from 'react';
-import { User, Calendar, DollarSign, Clock, Check, X, Building2 } from 'lucide-react';
+import { User, Calendar, DollarSign, Clock, Check, X, Building2, MapPin, Navigation, AlertTriangle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useEmployee } from '../contexts/EmployeeContext';
 
 export default function EmployeeDashboard() {
   const { user } = useAuth();
   const { employees, leaves, departments } = useEmployee();
+  const [currentLocation, setCurrentLocation] = React.useState<GeolocationPosition | null>(null);
+  const [locationError, setLocationError] = React.useState<string>('');
+  const [isGettingLocation, setIsGettingLocation] = React.useState(false);
+  const [locationStatus, setLocationStatus] = React.useState<'unknown' | 'in-office' | 'outside-office'>('unknown');
 
   // Get current employee data
   const currentEmployee = employees.find(emp => emp.id === user?.id);
@@ -37,6 +41,126 @@ export default function EmployeeDashboard() {
   const recentLeaves = employeeLeaves
     .sort((a, b) => new Date(b.appliedDate).getTime() - new Date(a.appliedDate).getTime())
     .slice(0, 3);
+
+  // Office locations (should match the ones from LocationAttendance)
+  const officeLocations = [
+    {
+      name: 'Main Office',
+      latitude: 40.7128,
+      longitude: -74.0060,
+      radius: 100
+    },
+    {
+      name: 'Branch Office',
+      latitude: 40.7589,
+      longitude: -73.9851,
+      radius: 150
+    }
+  ];
+
+  // Calculate distance between two coordinates
+  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+    const R = 6371e3; // Earth's radius in meters
+    const φ1 = lat1 * Math.PI / 180;
+    const φ2 = lat2 * Math.PI / 180;
+    const Δφ = (lat2 - lat1) * Math.PI / 180;
+    const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+    const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+              Math.cos(φ1) * Math.cos(φ2) *
+              Math.sin(Δλ/2) * Math.sin(Δλ/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+    return R * c;
+  };
+
+  // Check if location is within office premises
+  const isWithinOfficeRadius = (lat: number, lon: number): { isWithin: boolean; office: any | null; distance: number } => {
+    for (const office of officeLocations) {
+      const distance = calculateDistance(lat, lon, office.latitude, office.longitude);
+      if (distance <= office.radius) {
+        return { isWithin: true, office, distance };
+      }
+    }
+    
+    // Find closest office
+    const distances = officeLocations.map(office => ({
+      office,
+      distance: calculateDistance(lat, lon, office.latitude, office.longitude)
+    }));
+    
+    const closest = distances.reduce((min, current) => 
+      current.distance < min.distance ? current : min
+    );
+
+    return { isWithin: false, office: closest.office, distance: closest.distance };
+  };
+
+  // Get current location
+  const getCurrentLocation = (): Promise<GeolocationPosition> => {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('Geolocation is not supported by this browser'));
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          resolve(position);
+        },
+        (error) => {
+          let errorMessage = 'Unknown error occurred';
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = 'Location access denied by user';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              errorMessage = 'Location information unavailable';
+              break;
+            case error.TIMEOUT:
+              errorMessage = 'Location request timed out';
+              break;
+          }
+          reject(new Error(errorMessage));
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000
+        }
+      );
+    });
+  };
+
+  // Update location
+  const updateMyLocation = async () => {
+    try {
+      setIsGettingLocation(true);
+      setLocationError('');
+      
+      const position = await getCurrentLocation();
+      setCurrentLocation(position);
+      
+      const { isWithin, office, distance } = isWithinOfficeRadius(
+        position.coords.latitude,
+        position.coords.longitude
+      );
+
+      setLocationStatus(isWithin ? 'in-office' : 'outside-office');
+      
+      if (isWithin) {
+        alert(`✅ Location updated! You are at ${office?.name} (${distance.toFixed(0)}m from center)`);
+      } else {
+        alert(`📍 Location updated! You are ${distance.toFixed(0)}m away from ${office?.name}`);
+      }
+      
+    } catch (error) {
+      setLocationError(error instanceof Error ? error.message : 'Failed to get location');
+      setLocationStatus('unknown');
+    } finally {
+      setIsGettingLocation(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -88,6 +212,126 @@ export default function EmployeeDashboard() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Location Status Card */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center">
+            <MapPin className="h-6 w-6 text-blue-600 mr-3" />
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">My Location Status</h2>
+              <p className="text-sm text-gray-600">Track your location for attendance verification</p>
+            </div>
+          </div>
+          <button
+            onClick={updateMyLocation}
+            disabled={isGettingLocation}
+            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            {isGettingLocation ? (
+              <>
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                Getting Location...
+              </>
+            ) : (
+              <>
+                <Navigation className="h-4 w-4 mr-2" />
+                Update My Location
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Location Error */}
+        {locationError && (
+          <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <div className="flex items-center">
+              <AlertTriangle className="h-5 w-5 mr-2" />
+              <span>{locationError}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Current Location Display */}
+        {currentLocation && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-3">
+              <h3 className="font-medium text-gray-900">Current Coordinates</h3>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Latitude:</span>
+                  <span className="font-mono text-gray-900">{currentLocation.coords.latitude.toFixed(6)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Longitude:</span>
+                  <span className="font-mono text-gray-900">{currentLocation.coords.longitude.toFixed(6)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Accuracy:</span>
+                  <span className="text-gray-900">±{currentLocation.coords.accuracy.toFixed(0)}m</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Updated:</span>
+                  <span className="text-gray-900">{new Date().toLocaleTimeString()}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-medium text-gray-900">Office Status</h3>
+              <div className="flex items-center space-x-3">
+                {locationStatus === 'in-office' && (
+                  <>
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                    <span className="text-green-700 font-medium">Inside Office Premises</span>
+                  </>
+                )}
+                {locationStatus === 'outside-office' && (
+                  <>
+                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <span className="text-red-700 font-medium">Outside Office Premises</span>
+                  </>
+                )}
+                {locationStatus === 'unknown' && (
+                  <>
+                    <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                    <span className="text-gray-600 font-medium">Location Unknown</span>
+                  </>
+                )}
+              </div>
+              
+              {currentLocation && (
+                <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+                  <p className="text-sm text-blue-800">
+                    <strong>Tip:</strong> Update your location when you arrive at or leave the office for accurate attendance tracking.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Office Locations Info */}
+        {!currentLocation && (
+          <div className="bg-gray-50 rounded-lg p-4">
+            <h3 className="font-medium text-gray-900 mb-3">Office Locations</h3>
+            <div className="space-y-2">
+              {officeLocations.map((office, index) => (
+                <div key={index} className="flex items-center justify-between text-sm">
+                  <div className="flex items-center">
+                    <MapPin className="h-4 w-4 text-gray-400 mr-2" />
+                    <span className="text-gray-700">{office.name}</span>
+                  </div>
+                  <span className="text-gray-500">Radius: {office.radius}m</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-500 mt-3">
+              Click "Update My Location" to check if you're within office premises
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Stats Cards */}
