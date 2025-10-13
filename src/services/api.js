@@ -6,8 +6,13 @@ class ApiService {
   }
 
   initializeMockData() {
-    // Initialize mock data if not exists
-    // Always reinitialize to ensure data is present
+    // Only initialize mock data if it doesn't already exist
+    if (localStorage.getItem('mockEmployees') && 
+        localStorage.getItem('mockDepartments') && 
+        localStorage.getItem('mockLeaves')) {
+      return; // Data already exists, don't reinitialize
+    }
+
     const employees = [
       {
         id: '1',
@@ -340,8 +345,6 @@ class ApiService {
     localStorage.setItem('mockEmployees', JSON.stringify(employees));
     localStorage.setItem('mockDepartments', JSON.stringify(departments));
     localStorage.setItem('mockLeaves', JSON.stringify(leaves));
-    
-    console.log('Mock data initialized:', { employees, departments, leaves });
   }
 
   setToken(token) {
@@ -363,9 +366,6 @@ class ApiService {
 
   async login(email, password) {
     await this.delay();
-    
-    // Force reinitialize data
-    this.initializeMockData();
     
     // Admin login
     if (email === 'admin@company.com' && password === 'admin123') {
