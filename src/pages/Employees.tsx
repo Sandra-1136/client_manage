@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Search, Edit2, Trash2, Eye, Award, X } from 'lucide-react';
+import { Plus, Search, CreditCard as Edit2, Trash2, Eye, Award, X } from 'lucide-react';
 import { useEmployee, Employee, Achievement } from '../contexts/EmployeeContext';
 import Modal from '../components/Modal';
 
