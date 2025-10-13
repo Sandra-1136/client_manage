@@ -202,7 +202,7 @@ const Employees = () => {
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
+          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
         >
           <Plus className="h-4 w-4 mr-2" />
           Add Employee
@@ -220,7 +220,7 @@ const Employees = () => {
                 placeholder="Search employees..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -228,7 +228,7 @@ const Employees = () => {
             <select
               value={selectedDepartment}
               onChange={(e) => setSelectedDepartment(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="">All Departments</option>
               {departments.map(dept => (
@@ -281,8 +281,8 @@ const Employees = () => {
                           }}
                         />
                       ) : null}
-                      <div className={`w-10 h-10 bg-green-100 rounded-full flex items-center justify-center ${employee.profilePicture ? 'hidden' : ''}`}>
-                        <span className="text-green-600 font-medium text-sm">
+                      <div className={`w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center ${employee.profilePicture ? 'hidden' : ''}`}>
+                        <span className="text-blue-600 font-medium text-sm">
                           {employee.name.split(' ').map(n => n[0]).join('')}
                         </span>
                       </div>
@@ -314,19 +314,19 @@ const Employees = () => {
                     <div className="flex space-x-2">
                       <button
                         onClick={() => setViewingEmployee(employee)}
-                        className="p-1 text-green-600 hover:text-green-900"
+                        className="p-1 text-blue-600 hover:text-blue-900"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handleEdit(employee)}
-                        className="p-1 text-green-600 hover:text-green-900"
+                        className="p-1 text-blue-600 hover:text-blue-900"
                       >
                         <Edit2 className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handleViewAchievements(employee)}
-                        className="p-1 text-green-600 hover:text-green-900"
+                        className="p-1 text-blue-600 hover:text-blue-900"
                         title="View Achievements"
                       >
                         <Award className="h-4 w-4" />
@@ -408,7 +408,7 @@ const Employees = () => {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -418,7 +418,7 @@ const Employees = () => {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -431,7 +431,7 @@ const Employees = () => {
                 required
                 value={formData.position}
                 onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -440,7 +440,7 @@ const Employees = () => {
                 required
                 value={formData.department}
                 onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">Select Department</option>
                 {departments.map(dept => (
@@ -458,7 +458,7 @@ const Employees = () => {
                 required
                 value={formData.salary}
                 onChange={(e) => setFormData({ ...formData, salary: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -468,7 +468,7 @@ const Employees = () => {
                 required
                 value={formData.joinDate}
                 onChange={(e) => setFormData({ ...formData, joinDate: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -480,7 +480,7 @@ const Employees = () => {
               required
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           <div>
@@ -490,7 +490,7 @@ const Employees = () => {
               required
               value={formData.dateOfBirth}
               onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
 
@@ -500,7 +500,7 @@ const Employees = () => {
               required
               value={formData.address}
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               rows={3}
             />
           </div>
@@ -510,7 +510,7 @@ const Employees = () => {
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value as 'active' | 'inactive' })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
@@ -527,7 +527,7 @@ const Employees = () => {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
             >
               {editingEmployee ? 'Update' : 'Add'} Employee
             </button>
@@ -555,8 +555,8 @@ const Employees = () => {
                   }}
                 />
               ) : null}
-              <div className={`w-16 h-16 bg-green-100 rounded-full flex items-center justify-center border-2 border-gray-200 ${viewingEmployee.profilePicture ? 'hidden' : ''}`}>
-                <span className="text-green-600 font-bold text-xl">
+            <div className={`w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center border-2 border-gray-200 ${viewingEmployee.profilePicture ? 'hidden' : ''}`}>
+              <span className="text-blue-600 font-bold text-xl">
                   {viewingEmployee.name.split(' ').map(n => n[0]).join('')}
                 </span>
               </div>
@@ -650,8 +650,8 @@ const Employees = () => {
                     }}
                   />
                 ) : null}
-                <div className={`w-10 h-10 bg-green-100 rounded-full flex items-center justify-center ${achievementEmployee.profilePicture ? 'hidden' : ''}`}>
-                  <span className="text-green-600 font-medium text-sm">
+              <div className={`w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center ${achievementEmployee.profilePicture ? 'hidden' : ''}`}>
+                <span className="text-blue-600 font-medium text-sm">
                     {achievementEmployee.name.split(' ').map(n => n[0]).join('')}
                   </span>
                 </div>
@@ -662,7 +662,7 @@ const Employees = () => {
               </div>
               <button
                 onClick={() => setIsAddingAchievement(true)}
-                className="inline-flex items-center px-3 py-1 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700"
+                className="inline-flex items-center px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700"
               >
                 <Plus className="h-4 w-4 mr-1" />
                 Add Achievement
@@ -680,7 +680,7 @@ const Employees = () => {
                       required
                       value={achievementFormData.title}
                       onChange={(e) => setAchievementFormData({ ...achievementFormData, title: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                       placeholder="e.g., Employee of the Month"
                     />
                   </div>
@@ -690,7 +690,7 @@ const Employees = () => {
                       required
                       value={achievementFormData.description}
                       onChange={(e) => setAchievementFormData({ ...achievementFormData, description: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                       rows={2}
                       placeholder="Brief description of the achievement"
                     />
@@ -703,7 +703,7 @@ const Employees = () => {
                         required
                         value={achievementFormData.date}
                         onChange={(e) => setAchievementFormData({ ...achievementFormData, date: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                       />
                     </div>
                     <div>
@@ -711,7 +711,7 @@ const Employees = () => {
                       <select
                         value={achievementFormData.category}
                         onChange={(e) => setAchievementFormData({ ...achievementFormData, category: e.target.value as any })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                       >
                         <option value="performance">Performance</option>
                         <option value="leadership">Leadership</option>
@@ -732,7 +732,7 @@ const Employees = () => {
                     </button>
                     <button
                       type="submit"
-                      className="px-3 py-1 text-sm text-white bg-green-600 rounded-lg hover:bg-green-700"
+                      className="px-3 py-1 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700"
                     >
                       Add Achievement
                     </button>
