@@ -13,14 +13,17 @@ const Employees = () => {
   const [showAchievements, setShowAchievements] = useState(false);
   const [achievementEmployee, setAchievementEmployee] = useState<Employee | null>(null);
   const [isAddingAchievement, setIsAddingAchievement] = useState(false);
+  const [photoPreview, setPhotoPreview] = useState<string>('');
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    profilePicture: '',
     position: '',
     department: '',
     salary: '',
     joinDate: '',
+    dateOfBirth: '',
     phone: '',
     address: '',
     status: 'active' as const
@@ -60,15 +63,18 @@ const Employees = () => {
     setFormData({
       name: '',
       email: '',
+      profilePicture: '',
       position: '',
       department: '',
       salary: '',
       joinDate: '',
+      dateOfBirth: '',
       phone: '',
       address: '',
       status: 'active'
     });
     setEditingEmployee(null);
+    setPhotoPreview('');
     setIsModalOpen(false);
   };
 
@@ -77,14 +83,17 @@ const Employees = () => {
     setFormData({
       name: employee.name,
       email: employee.email,
+      profilePicture: employee.profilePicture || '',
       position: employee.position,
       department: employee.department,
       salary: employee.salary.toString(),
       joinDate: employee.joinDate,
+      dateOfBirth: employee.dateOfBirth || '',
       phone: employee.phone,
       address: employee.address,
       status: employee.status
     });
+    setPhotoPreview(employee.profilePicture || '');
     setIsModalOpen(true);
   };
 
@@ -130,6 +139,36 @@ const Employees = () => {
         setAchievementEmployee(updatedEmployee);
       }
     }
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      // Check file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be less than 5MB');
+        return;
+      }
+
+      // Check file type
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const result = event.target?.result as string;
+        setPhotoPreview(result);
+        setFormData({ ...formData, profilePicture: result });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removePhoto = () => {
+    setPhotoPreview('');
+    setFormData({ ...formData, profilePicture: '' });
   };
 
   const resetAchievementModal = () => {
@@ -316,6 +355,51 @@ const Employees = () => {
         title={editingEmployee ? 'Edit Employee' : 'Add New Employee'}
       >
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Photo Upload Section */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Profile Picture</label>
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                {photoPreview ? (
+                  <img
+                    src={photoPreview}
+                    alt="Preview"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-gray-300"
+                  />
+                ) : (
+                  <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center border-2 border-gray-300">
+                    <span className="text-gray-400 text-sm">No Photo</span>
+                  </div>
+                )}
+                {photoPreview && (
+                  <button
+                    type="button"
+                    onClick={removePhoto}
+                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+              <div>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoUpload}
+                  className="hidden"
+                  id="photo-upload"
+                />
+                <label
+                  htmlFor="photo-upload"
+                  className="cursor-pointer inline-flex items-center px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+                >
+                  Choose Photo
+                </label>
+                <p className="text-xs text-gray-500 mt-1">Max 5MB, JPG/PNG only</p>
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
