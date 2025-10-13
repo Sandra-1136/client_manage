@@ -24,7 +24,6 @@ const Header = () => {
         </div>
         
         <div className="flex items-center space-x-4">
-          <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gradient-to-r hover:from-gray-100 hover:to-blue-50 rounded-lg transition-colors">
           <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gradient-to-r hover:from-gray-100 hover:to-green-50 rounded-lg transition-colors">
             <Bell className="h-5 w-5" />
           </button>
