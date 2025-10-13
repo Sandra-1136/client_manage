@@ -38,10 +38,10 @@ const Sidebar = () => {
   const sidebarWidth = user?.role === 'employee' ? 'w-56' : 'w-64';
 
   return (
-    <div className={`fixed left-0 top-0 h-full ${sidebarWidth} bg-white/95 backdrop-blur-md border-r border-gray-200/50 shadow-xl`}>
-      <div className="flex items-center px-6 py-4 border-b border-gray-200">
-        <Building2 className="h-8 w-8 text-green-600" />
-        <span className="ml-2 text-xl font-bold text-gray-900">HRFlow</span>
+    <div className={`fixed left-0 top-0 h-full ${sidebarWidth} bg-slate-800/95 backdrop-blur-md border-r border-slate-700/50 shadow-xl`}>
+      <div className="flex items-center px-6 py-4 border-b border-slate-700">
+        <Building2 className="h-8 w-8 text-emerald-400" />
+        <span className="ml-2 text-xl font-bold text-white">HRFlow</span>
       </div>
       
       <nav className="mt-6 px-3">
@@ -52,8 +52,8 @@ const Sidebar = () => {
             className={({ isActive }) =>
               `flex items-center px-3 py-3 mb-1 text-sm font-medium rounded-lg transition-colors ${
                 isActive
-                  ? 'bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border-r-2 border-green-700 shadow-sm'
-                  : 'text-gray-700 hover:bg-gradient-to-r hover:from-gray-50 hover:to-green-50 hover:text-gray-900'
+                  ? 'bg-gradient-to-r from-emerald-900/50 to-teal-900/50 text-emerald-300 border-r-2 border-emerald-400 shadow-sm'
+                  : 'text-gray-300 hover:bg-gradient-to-r hover:from-slate-700/50 hover:to-emerald-900/30 hover:text-white'
               }`
             }
           >
@@ -66,7 +66,7 @@ const Sidebar = () => {
       <div className="absolute bottom-6 left-3 right-3">
         <button
           onClick={logout}
-          className="flex items-center w-full px-3 py-3 text-sm font-medium text-red-700 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 rounded-lg transition-colors"
+          className="flex items-center w-full px-3 py-3 text-sm font-medium text-red-400 hover:bg-gradient-to-r hover:from-red-900/30 hover:to-pink-900/30 rounded-lg transition-colors"
         >
           <LogOut className="h-5 w-5 mr-3" />
           Logout

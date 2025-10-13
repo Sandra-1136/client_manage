@@ -52,34 +52,34 @@ const Dashboard = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600">Welcome back! Here's what's happening at your company.</p>
+        <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+        <p className="text-gray-300">Welcome back! Here's what's happening at your company.</p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {statsCards.map((card) => (
-          <div key={card.title} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div key={card.title} className="bg-slate-800/90 backdrop-blur-sm rounded-lg shadow-lg border border-slate-700/50 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{card.title}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-2">{card.value}</p>
+                <p className="text-sm font-medium text-gray-300">{card.title}</p>
+                <p className="text-2xl font-bold text-white mt-2">{card.value}</p>
                 <div className="flex items-center mt-2">
                   <span className="text-sm font-medium text-emerald-600">{card.change}</span>
-                  <span className="text-sm text-gray-500 ml-2">from last month</span>
+                  <span className="text-sm text-gray-400 ml-2">from last month</span>
                 </div>
               </div>
               <div className={`p-3 rounded-lg ${
-                card.color === 'blue' ? 'bg-green-100' :
-                card.color === 'green' ? 'bg-emerald-100' :
-                card.color === 'purple' ? 'bg-green-100' :
-                'bg-green-100'
+                card.color === 'blue' ? 'bg-emerald-900/50' :
+                card.color === 'green' ? 'bg-teal-900/50' :
+                card.color === 'purple' ? 'bg-emerald-900/50' :
+                'bg-emerald-900/50'
               }`}>
                 <card.icon className={`h-6 w-6 ${
-                  card.color === 'blue' ? 'text-green-600' :
-                  card.color === 'green' ? 'text-emerald-600' :
-                  card.color === 'purple' ? 'text-green-600' :
-                  'text-green-600'
+                  card.color === 'blue' ? 'text-emerald-400' :
+                  card.color === 'green' ? 'text-teal-400' :
+                  card.color === 'purple' ? 'text-emerald-400' :
+                  'text-emerald-400'
                 }`} />
               </div>
             </div>
@@ -89,32 +89,32 @@ const Dashboard = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Leave Details */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-slate-800/90 backdrop-blur-sm rounded-lg shadow-lg border border-slate-700/50 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Leave Details</h2>
-            <Calendar className="h-5 w-5 text-gray-400" />
+            <h2 className="text-lg font-semibold text-white">Leave Details</h2>
+            <Calendar className="h-5 w-5 text-gray-300" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             {leaveCards.map((card) => (
-              <div key={card.title} className="flex items-center space-x-3 p-3 rounded-lg bg-green-50">
+              <div key={card.title} className="flex items-center space-x-3 p-3 rounded-lg bg-slate-700/50">
                 <div className={`p-2 rounded-lg ${
-                  card.color === 'blue' ? 'bg-green-100' :
-                  card.color === 'green' ? 'bg-emerald-100' :
-                  card.color === 'yellow' ? 'bg-lime-100' :
-                  card.color === 'red' ? 'bg-red-100' :
-                  'bg-green-100'
+                  card.color === 'blue' ? 'bg-emerald-900/50' :
+                  card.color === 'green' ? 'bg-teal-900/50' :
+                  card.color === 'yellow' ? 'bg-yellow-900/50' :
+                  card.color === 'red' ? 'bg-red-900/50' :
+                  'bg-emerald-900/50'
                 }`}>
                   <card.icon className={`h-4 w-4 ${
-                    card.color === 'blue' ? 'text-green-600' :
-                    card.color === 'green' ? 'text-emerald-600' :
-                    card.color === 'yellow' ? 'text-lime-600' :
-                    card.color === 'red' ? 'text-red-600' :
-                    'text-green-600'
+                    card.color === 'blue' ? 'text-emerald-400' :
+                    card.color === 'green' ? 'text-teal-400' :
+                    card.color === 'yellow' ? 'text-yellow-400' :
+                    card.color === 'red' ? 'text-red-400' :
+                    'text-emerald-400'
                   }`} />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">{card.title}</p>
-                  <p className="text-xl font-bold text-gray-900">{card.value}</p>
+                  <p className="text-sm text-gray-300">{card.title}</p>
+                  <p className="text-xl font-bold text-white">{card.value}</p>
                 </div>
               </div>
             ))}
@@ -122,26 +122,26 @@ const Dashboard = () => {
         </div>
 
         {/* Recent Employees */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-slate-800/90 backdrop-blur-sm rounded-lg shadow-lg border border-slate-700/50 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Recent Employees</h2>
-            <Users className="h-5 w-5 text-gray-400" />
+            <h2 className="text-lg font-semibold text-white">Recent Employees</h2>
+            <Users className="h-5 w-5 text-gray-300" />
           </div>
           <div className="space-y-4">
             {recentEmployees.map((employee) => (
-              <div key={employee.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-green-50 transition-colors">
-                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                  <span className="text-green-600 font-medium text-sm">
+              <div key={employee.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-700/50 transition-colors">
+                <div className="w-10 h-10 bg-emerald-900/50 rounded-full flex items-center justify-center">
+                  <span className="text-emerald-400 font-medium text-sm">
                     {employee.name.split(' ').map(n => n[0]).join('')}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900 truncate">{employee.name}</p>
-                  <p className="text-sm text-gray-500">{employee.position}</p>
+                  <p className="text-sm font-medium text-white truncate">{employee.name}</p>
+                  <p className="text-sm text-gray-300">{employee.position}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium text-gray-900">{employee.department}</p>
-                  <p className="text-xs text-green-600">Joined {new Date(employee.joinDate).toLocaleDateString()}</p>
+                  <p className="text-sm font-medium text-white">{employee.department}</p>
+                  <p className="text-xs text-emerald-400">Joined {new Date(employee.joinDate).toLocaleDateString()}</p>
                 </div>
               </div>
             ))}
@@ -150,34 +150,34 @@ const Dashboard = () => {
       </div>
 
       {/* Leave Analytics Section */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-slate-800/90 backdrop-blur-sm rounded-lg shadow-lg border border-slate-700/50 p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center">
-            <TrendingUp className="h-6 w-6 text-green-600 mr-3" />
+            <TrendingUp className="h-6 w-6 text-emerald-400 mr-3" />
             <div>
-              <h2 className="text-lg font-semibold text-gray-900">Leave Analytics</h2>
-              <p className="text-sm text-gray-600">Track individual employee leave patterns</p>
+              <h2 className="text-lg font-semibold text-white">Leave Analytics</h2>
+              <p className="text-sm text-gray-300">Track individual employee leave patterns</p>
             </div>
           </div>
-          <Filter className="h-5 w-5 text-gray-400" />
+          <Filter className="h-5 w-5 text-gray-300" />
         </div>
         <LeaveAnalytics />
       </div>
 
       {/* Department Overview */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-slate-800/90 backdrop-blur-sm rounded-lg shadow-lg border border-slate-700/50 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-gray-900">Department Overview</h2>
-          <Building2 className="h-5 w-5 text-gray-400" />
+          <h2 className="text-lg font-semibold text-white">Department Overview</h2>
+          <Building2 className="h-5 w-5 text-gray-300" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {departments.map((dept) => (
-            <div key={dept.id} className="p-4 border border-gray-200 rounded-lg">
-              <h3 className="font-medium text-gray-900">{dept.name}</h3>
-              <p className="text-sm text-gray-500 mt-1">{dept.description}</p>
+            <div key={dept.id} className="p-4 border border-slate-600 rounded-lg bg-slate-700/30">
+              <h3 className="font-medium text-white">{dept.name}</h3>
+              <p className="text-sm text-gray-300 mt-1">{dept.description}</p>
               <div className="mt-3 flex items-center justify-between text-sm">
-                <span className="text-gray-600">Manager: {dept.manager}</span>
-                <span className="font-medium text-green-600">{dept.employeeCount} employees</span>
+                <span className="text-gray-300">Manager: {dept.manager}</span>
+                <span className="font-medium text-emerald-400">{dept.employeeCount} employees</span>
               </div>
             </div>
           ))}

@@ -21,11 +21,11 @@ const Layout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50 to-emerald-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900">
       <Sidebar />
       <div className={user?.role === 'employee' ? 'ml-56' : 'ml-64'}>
         <Header />
-        <main className="p-6 min-h-screen">
+        <main className="p-6 min-h-screen bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900">
           <Outlet />
         </main>
       </div>
