@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Clock, Users, CheckCircle, XCircle, AlertTriangle, Navigation, Wifi, WifiOff, Plus, Edit2, Trash2, Settings } from 'lucide-react';
+import { MapPin, Clock, Users, CheckCircle, XCircle, AlertTriangle, Navigation, Wifi, WifiOff, Plus, CreditCard as Edit2, Trash2, Settings } from 'lucide-react';
 import { useEmployee } from '../contexts/EmployeeContext';
 import { useAuth } from '../contexts/AuthContext';
 
