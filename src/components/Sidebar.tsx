@@ -38,7 +38,7 @@ const Sidebar = () => {
   const sidebarWidth = user?.role === 'employee' ? 'w-56' : 'w-64';
 
   return (
-    <div className={`fixed left-0 top-0 h-full ${sidebarWidth} bg-white border-r border-gray-200 shadow-lg`}>
+    <div className={`fixed left-0 top-0 h-full ${sidebarWidth} bg-white/95 backdrop-blur-md border-r border-gray-200/50 shadow-xl`}>
       <div className="flex items-center px-6 py-4 border-b border-gray-200">
         <Building2 className="h-8 w-8 text-blue-600" />
         <span className="ml-2 text-xl font-bold text-gray-900">HRFlow</span>
@@ -52,8 +52,8 @@ const Sidebar = () => {
             className={({ isActive }) =>
               `flex items-center px-3 py-3 mb-1 text-sm font-medium rounded-lg transition-colors ${
                 isActive
-                  ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
-                  : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                  ? 'bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 border-r-2 border-blue-700 shadow-sm'
+                  : 'text-gray-700 hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 hover:text-gray-900'
               }`
             }
           >
@@ -66,7 +66,7 @@ const Sidebar = () => {
       <div className="absolute bottom-6 left-3 right-3">
         <button
           onClick={logout}
-          className="flex items-center w-full px-3 py-3 text-sm font-medium text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+          className="flex items-center w-full px-3 py-3 text-sm font-medium text-red-700 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 rounded-lg transition-colors"
         >
           <LogOut className="h-5 w-5 mr-3" />
           Logout
