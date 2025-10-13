@@ -262,8 +262,8 @@ export default function EmployeeDashboard() {
               }}
             />
           ) : null}
-          <div className={`w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center ${currentEmployee.profilePicture ? 'hidden' : ''}`}>
-            <span className="text-blue-600 font-bold text-2xl">
+          <div className={`w-20 h-20 bg-green-100 rounded-full flex items-center justify-center ${currentEmployee.profilePicture ? 'hidden' : ''}`}>
+            <span className="text-green-600 font-bold text-2xl">
               {currentEmployee.name.split(' ').map(n => n[0]).join('')}
             </span>
           </div>
@@ -297,7 +297,7 @@ export default function EmployeeDashboard() {
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center">
-            <MapPin className="h-6 w-6 text-blue-600 mr-3" />
+            <MapPin className="h-6 w-6 text-green-600 mr-3" />
             <div>
               <h2 className="text-lg font-semibold text-gray-900">My Location Status</h2>
               <p className="text-sm text-gray-600">Track your location for attendance verification</p>
@@ -306,7 +306,7 @@ export default function EmployeeDashboard() {
           <div className="flex space-x-3">
             <button
               onClick={() => setIsAddLocationModalOpen(true)}
-              className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
+              className="inline-flex items-center px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors"
             >
               <MapPin className="h-4 w-4 mr-2" />
               Add Location
@@ -314,7 +314,7 @@ export default function EmployeeDashboard() {
             <button
               onClick={updateMyLocation}
               disabled={isGettingLocation}
-              className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isGettingLocation ? (
                 <>
@@ -390,8 +390,8 @@ export default function EmployeeDashboard() {
               </div>
               
               {currentLocation && (
-                <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-                  <p className="text-sm text-blue-800">
+                <div className="mt-4 p-3 bg-green-50 rounded-lg">
+                  <p className="text-sm text-green-800">
                     <strong>Tip:</strong> Update your location when you arrive at or leave the office for accurate attendance tracking.
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export default function EmployeeDashboard() {
 
         {/* Office Locations Info */}
         {!currentLocation && (
-          <div className="bg-gray-50 rounded-lg p-4">
+          <div className="bg-green-50 rounded-lg p-4">
             <h3 className="font-medium text-gray-900 mb-3">Office Locations</h3>
             <div className="space-y-2">
               {officeLocations.map((office, index) => (
@@ -444,7 +444,7 @@ export default function EmployeeDashboard() {
                     required
                     value={newLocationFormData.name}
                     onChange={(e) => setNewLocationFormData({ ...newLocationFormData, name: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     placeholder="e.g., Downtown Branch, Remote Office"
                   />
                 </div>
@@ -454,7 +454,7 @@ export default function EmployeeDashboard() {
                   <textarea
                     value={newLocationFormData.description}
                     onChange={(e) => setNewLocationFormData({ ...newLocationFormData, description: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     rows={2}
                     placeholder="Brief description of this location (optional)"
                   />
@@ -469,7 +469,7 @@ export default function EmployeeDashboard() {
                       required
                       value={newLocationFormData.latitude}
                       onChange={(e) => setNewLocationFormData({ ...newLocationFormData, latitude: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                       placeholder="40.7128"
                     />
                   </div>
@@ -481,7 +481,7 @@ export default function EmployeeDashboard() {
                       required
                       value={newLocationFormData.longitude}
                       onChange={(e) => setNewLocationFormData({ ...newLocationFormData, longitude: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                       placeholder="-74.0060"
                     />
                   </div>
@@ -492,7 +492,7 @@ export default function EmployeeDashboard() {
                     type="button"
                     onClick={getCurrentLocationForNewOffice}
                     disabled={isGettingLocation}
-                    className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {isGettingLocation ? (
                       <>
@@ -517,7 +517,7 @@ export default function EmployeeDashboard() {
                     required
                     value={newLocationFormData.radius}
                     onChange={(e) => setNewLocationFormData({ ...newLocationFormData, radius: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     placeholder="100"
                   />
                   <p className="text-xs text-gray-500 mt-1">Recommended radius for attendance verification (10-1000m)</p>
@@ -525,10 +525,10 @@ export default function EmployeeDashboard() {
 
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                   <div className="flex items-start">
-                    <MapPin className="h-5 w-5 text-blue-600 mr-2 mt-0.5" />
+                    <MapPin className="h-5 w-5 text-green-600 mr-2 mt-0.5" />
                     <div>
-                      <h3 className="font-medium text-blue-900 mb-1">Location Request Process</h3>
-                      <ul className="text-sm text-blue-800 space-y-1">
+                      <h3 className="font-medium text-green-900 mb-1">Location Request Process</h3>
+                      <ul className="text-sm text-green-800 space-y-1">
                         <li>• Your location request will be submitted for admin review</li>
                         <li>• Include accurate coordinates and appropriate radius</li>
                         <li>• Admin will verify and approve the location</li>
@@ -549,7 +549,7 @@ export default function EmployeeDashboard() {
                   <button
                     type="submit"
                     disabled={isSubmittingLocation}
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {isSubmittingLocation ? (
                       <>
@@ -571,8 +571,8 @@ export default function EmployeeDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <div className="flex items-center">
-            <div className="p-3 bg-green-100 rounded-lg">
-              <DollarSign className="h-6 w-6 text-green-600" />
+            <div className="p-3 bg-emerald-100 rounded-lg">
+              <DollarSign className="h-6 w-6 text-emerald-600" />
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Monthly Salary</p>
@@ -583,8 +583,8 @@ export default function EmployeeDashboard() {
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <div className="flex items-center">
-            <div className="p-3 bg-blue-100 rounded-lg">
-              <Calendar className="h-6 w-6 text-blue-600" />
+            <div className="p-3 bg-green-100 rounded-lg">
+              <Calendar className="h-6 w-6 text-green-600" />
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Total Leaves</p>
@@ -595,8 +595,8 @@ export default function EmployeeDashboard() {
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <div className="flex items-center">
-            <div className="p-3 bg-yellow-100 rounded-lg">
-              <Clock className="h-6 w-6 text-yellow-600" />
+            <div className="p-3 bg-lime-100 rounded-lg">
+              <Clock className="h-6 w-6 text-lime-600" />
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Pending Leaves</p>
@@ -607,8 +607,8 @@ export default function EmployeeDashboard() {
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <div className="flex items-center">
-            <div className="p-3 bg-green-100 rounded-lg">
-              <Check className="h-6 w-6 text-green-600" />
+            <div className="p-3 bg-emerald-100 rounded-lg">
+              <Check className="h-6 w-6 text-emerald-600" />
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Approved Leaves</p>
@@ -626,27 +626,27 @@ export default function EmployeeDashboard() {
             <Calendar className="h-5 w-5 text-gray-400" />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div className="flex items-center space-x-3 p-3 rounded-lg bg-blue-50">
-              <div className="p-2 rounded-lg bg-blue-100">
-                <Calendar className="h-4 w-4 text-blue-600" />
+            <div className="flex items-center space-x-3 p-3 rounded-lg bg-green-50">
+              <div className="p-2 rounded-lg bg-green-100">
+                <Calendar className="h-4 w-4 text-green-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">Applied</p>
                 <p className="text-xl font-bold text-gray-900">{leaveStats.total}</p>
               </div>
             </div>
-            <div className="flex items-center space-x-3 p-3 rounded-lg bg-green-50">
-              <div className="p-2 rounded-lg bg-green-100">
-                <Check className="h-4 w-4 text-green-600" />
+            <div className="flex items-center space-x-3 p-3 rounded-lg bg-emerald-50">
+              <div className="p-2 rounded-lg bg-emerald-100">
+                <Check className="h-4 w-4 text-emerald-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">Approved</p>
                 <p className="text-xl font-bold text-gray-900">{leaveStats.approved}</p>
               </div>
             </div>
-            <div className="flex items-center space-x-3 p-3 rounded-lg bg-yellow-50">
-              <div className="p-2 rounded-lg bg-yellow-100">
-                <Clock className="h-4 w-4 text-yellow-600" />
+            <div className="flex items-center space-x-3 p-3 rounded-lg bg-lime-50">
+              <div className="p-2 rounded-lg bg-lime-100">
+                <Clock className="h-4 w-4 text-lime-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">Pending</p>
@@ -684,7 +684,7 @@ export default function EmployeeDashboard() {
                 </div>
                 <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                   <span className="text-sm text-gray-600">Total Employees</span>
-                  <span className="font-medium text-blue-600">{employeeDepartment.employeeCount}</span>
+                  <span className="font-medium text-green-600">{employeeDepartment.employeeCount}</span>
                 </div>
               </div>
             </div>
