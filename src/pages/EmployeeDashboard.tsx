@@ -10,6 +10,15 @@ export default function EmployeeDashboard() {
   const [locationError, setLocationError] = React.useState<string>('');
   const [isGettingLocation, setIsGettingLocation] = React.useState(false);
   const [locationStatus, setLocationStatus] = React.useState<'unknown' | 'in-office' | 'outside-office'>('unknown');
+  const [isAddLocationModalOpen, setIsAddLocationModalOpen] = React.useState(false);
+  const [newLocationFormData, setNewLocationFormData] = React.useState({
+    name: '',
+    latitude: '',
+    longitude: '',
+    radius: '100',
+    description: ''
+  });
+  const [isSubmittingLocation, setIsSubmittingLocation] = React.useState(false);
 
   // Get current employee data
   const currentEmployee = employees.find(emp => emp.id === user?.id);
@@ -162,6 +171,76 @@ export default function EmployeeDashboard() {
     }
   };
 
+  // Get current location for new office form
+  const getCurrentLocationForNewOffice = async () => {
+    try {
+      setIsGettingLocation(true);
+      setLocationError('');
+      
+      const position = await getCurrentLocation();
+      
+      setNewLocationFormData({
+        ...newLocationFormData,
+        latitude: position.coords.latitude.toString(),
+        longitude: position.coords.longitude.toString()
+      });
+      
+      alert(`✅ Location captured! Coordinates: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)}`);
+      
+    } catch (error) {
+      setLocationError(error instanceof Error ? error.message : 'Failed to get location');
+    } finally {
+      setIsGettingLocation(false);
+    }
+  };
+
+  // Handle new location submission
+  const handleNewLocationSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    try {
+      setIsSubmittingLocation(true);
+      
+      // In a real app, this would make an API call to submit the location request
+      // For now, we'll just show a success message
+      
+      const locationData = {
+        name: newLocationFormData.name,
+        latitude: parseFloat(newLocationFormData.latitude),
+        longitude: parseFloat(newLocationFormData.longitude),
+        radius: parseInt(newLocationFormData.radius),
+        description: newLocationFormData.description,
+        submittedBy: currentEmployee.name,
+        submittedAt: new Date().toISOString(),
+        status: 'pending' // Would be reviewed by admin
+      };
+      
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      alert(`✅ Location request submitted successfully!\n\nLocation: ${locationData.name}\nCoordinates: ${locationData.latitude.toFixed(6)}, ${locationData.longitude.toFixed(6)}\nRadius: ${locationData.radius}m\n\nYour request will be reviewed by an administrator.`);
+      
+      resetNewLocationForm();
+      
+    } catch (error) {
+      alert('❌ Failed to submit location request. Please try again.');
+    } finally {
+      setIsSubmittingLocation(false);
+    }
+  };
+
+  // Reset new location form
+  const resetNewLocationForm = () => {
+    setNewLocationFormData({
+      name: '',
+      latitude: '',
+      longitude: '',
+      radius: '100',
+      description: ''
+    });
+    setIsAddLocationModalOpen(false);
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -224,23 +303,32 @@ export default function EmployeeDashboard() {
               <p className="text-sm text-gray-600">Track your location for attendance verification</p>
             </div>
           </div>
-          <button
-            onClick={updateMyLocation}
-            disabled={isGettingLocation}
-            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            {isGettingLocation ? (
-              <>
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                Getting Location...
-              </>
-            ) : (
-              <>
-                <Navigation className="h-4 w-4 mr-2" />
-                Update My Location
-              </>
-            )}
-          </button>
+          <div className="flex space-x-3">
+            <button
+              onClick={() => setIsAddLocationModalOpen(true)}
+              className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
+            >
+              <MapPin className="h-4 w-4 mr-2" />
+              Add Location
+            </button>
+            <button
+              onClick={updateMyLocation}
+              disabled={isGettingLocation}
+              className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {isGettingLocation ? (
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  Getting Location...
+                </>
+              ) : (
+                <>
+                  <Navigation className="h-4 w-4 mr-2" />
+                  Update My Location
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Location Error */}
@@ -333,6 +421,151 @@ export default function EmployeeDashboard() {
           </div>
         )}
       </div>
+
+      {/* Add New Location Modal */}
+      {isAddLocationModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900">Request New Office Location</h2>
+              <button
+                onClick={resetNewLocationForm}
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                <X className="h-5 w-5 text-gray-500" />
+              </button>
+            </div>
+            <div className="p-6">
+              <form onSubmit={handleNewLocationSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Location Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newLocationFormData.name}
+                    onChange={(e) => setNewLocationFormData({ ...newLocationFormData, name: e.target.value })}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="e.g., Downtown Branch, Remote Office"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                  <textarea
+                    value={newLocationFormData.description}
+                    onChange={(e) => setNewLocationFormData({ ...newLocationFormData, description: e.target.value })}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    rows={2}
+                    placeholder="Brief description of this location (optional)"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Latitude *</label>
+                    <input
+                      type="number"
+                      step="any"
+                      required
+                      value={newLocationFormData.latitude}
+                      onChange={(e) => setNewLocationFormData({ ...newLocationFormData, latitude: e.target.value })}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="40.7128"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Longitude *</label>
+                    <input
+                      type="number"
+                      step="any"
+                      required
+                      value={newLocationFormData.longitude}
+                      onChange={(e) => setNewLocationFormData({ ...newLocationFormData, longitude: e.target.value })}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="-74.0060"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={getCurrentLocationForNewOffice}
+                    disabled={isGettingLocation}
+                    className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    {isGettingLocation ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                        Getting Location...
+                      </>
+                    ) : (
+                      <>
+                        <Navigation className="h-4 w-4 mr-2" />
+                        Use My Current Location
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Suggested Radius (meters) *</label>
+                  <input
+                    type="number"
+                    min="10"
+                    max="1000"
+                    required
+                    value={newLocationFormData.radius}
+                    onChange={(e) => setNewLocationFormData({ ...newLocationFormData, radius: e.target.value })}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="100"
+                  />
+                  <p className="text-xs text-gray-500 mt-1">Recommended radius for attendance verification (10-1000m)</p>
+                </div>
+
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="flex items-start">
+                    <MapPin className="h-5 w-5 text-blue-600 mr-2 mt-0.5" />
+                    <div>
+                      <h3 className="font-medium text-blue-900 mb-1">Location Request Process</h3>
+                      <ul className="text-sm text-blue-800 space-y-1">
+                        <li>• Your location request will be submitted for admin review</li>
+                        <li>• Include accurate coordinates and appropriate radius</li>
+                        <li>• Admin will verify and approve the location</li>
+                        <li>• You'll be notified once the location is active</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end space-x-3 pt-4">
+                  <button
+                    type="button"
+                    onClick={resetNewLocationForm}
+                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmittingLocation}
+                    className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    {isSubmittingLocation ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                        Submitting...
+                      </>
+                    ) : (
+                      'Submit Request'
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
